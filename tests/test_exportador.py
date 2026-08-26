@@ -96,3 +96,29 @@ def test_exportar_analise_fiis_cria_aba_comparativa(tmp_path):
 
     assert list(resultado["ticker"]) == ["TEST11"]
     assert resultado.loc[0, "classificacao"] == "Oportunidade"
+
+def test_exportar_excel_cria_graficos_no_resumo(tmp_path):
+    carteira = pd.DataFrame(
+        {
+            "ticker": ["TEST11", "TEST12"],
+            "quantidade": [10, 20],
+            "preco_medio": [10.00, 20.00],
+            "cotacao_atual": [12.00, 18.00],
+            "valor_investido": [100.00, 400.00],
+            "valor_atual": [120.00, 360.00],
+            "resultado": [20.00, -40.00],
+            "rentabilidade": [0.20, -0.10],
+            "peso": [0.25, 0.75],
+        }
+    )
+
+    caminho = tmp_path / "teste_graficos.xlsx"
+
+    exportar_excel(carteira, caminho)
+
+    workbook = load_workbook(caminho)
+    resumo = workbook["Resumo"]
+
+    assert len(resumo._charts) == 2
+
+    workbook.close()

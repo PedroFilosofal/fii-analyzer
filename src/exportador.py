@@ -129,7 +129,6 @@ def _formatar_aba_analise(caminho):
 
         largura = max(len(str(cell.value or "")) for cell in coluna) + 2
         worksheet.column_dimensions[coluna[0].column_letter].width = largura
-
     workbook.save(caminho)
 
 
@@ -204,7 +203,7 @@ def formatar_excel(caminho):
 
     for coluna in colunas_monetarias:
         for cell in carteira[coluna][1:]:
-            cell.number_format = 'R$ #,##0.00'
+            cell.number_format = "R$ #,##0.00"
 
     # Formatação percentual
     colunas_percentuais = [
@@ -217,11 +216,9 @@ def formatar_excel(caminho):
             cell.number_format = "0.00%"
 
     # Formatação da aba Resumo
-    resumo = workbook["Resumo"]
-
     for cell in resumo["B"][1:]:
         if cell.row in [1, 2, 3]:
-            cell.number_format = 'R$ #,##0.00'
+            cell.number_format = "R$ #,##0.00"
 
         elif cell.row in [4, 10]:
             cell.number_format = "0.00%"
@@ -229,8 +226,7 @@ def formatar_excel(caminho):
         elif cell.row in [5, 6]:
             cell.number_format = "0"
 
-    workbook.save(caminho)
-        # Gráfico de rentabilidade
+    # Gráfico de rentabilidade
     grafico_barras = BarChart()
 
     dados_rentabilidade = Reference(
@@ -267,3 +263,6 @@ def formatar_excel(caminho):
         grafico_barras,
         "D20",
     )
+
+    # Salva somente depois de adicionar os dois gráficos
+    workbook.save(caminho)
